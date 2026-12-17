@@ -93,6 +93,7 @@ def get_current_user(g: Github) -> t.Optional[str]:
     except (UnknownObjectException, GithubException) as e:
         logger.warning(f"no current user found: {e}")
 
+
 def normalize_url(value: t.Optional[str]) -> t.Optional[str]:
     """GitHub lets a repository homepage be stored without a scheme, e.g.
     'example.com', which pydantic's HttpUrl rejects. Add one where the rest
@@ -113,6 +114,7 @@ def normalize_url(value: t.Optional[str]) -> t.Optional[str]:
         return None
 
     return f"https://{value}"
+
 
 def extract_url(text: str, matcher: t.Callable[[str], bool]) -> t.Optional[str]:
     """Extract first matching url."""
