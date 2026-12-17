@@ -27,6 +27,11 @@ export default function Hero() {
                         development of essential software and supporting open-source foundations.
                     </Text>
 
+                    <Text c="dimmed" size="lg" maw="46ch">
+                            Our work focuses on data science and machine learning tools, as
+                            well as the infrastructure and security to support them.
+                    </Text>
+
                     <Group className="hero-cta" gap="sm" mt="md" wrap="wrap">
                         <Button
                             component="a"
