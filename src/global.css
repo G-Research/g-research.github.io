@@ -52,6 +52,10 @@
     box-shadow: var(--shadow-nav);
 }
 
+#projects {
+    scroll-margin-top: 72px;
+}
+
 body {
     background: var(--mantine-color-body);
 }
