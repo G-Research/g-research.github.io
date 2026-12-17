@@ -95,14 +95,24 @@ def get_current_user(g: Github) -> t.Optional[str]:
 
 def normalize_url(value: t.Optional[str]) -> t.Optional[str]:
     """GitHub lets a repository homepage be stored without a scheme, e.g.
-    'example.com'. pydantic's HttpUrl rejects that, and because the model is
-    built inside the collection loop, one such entry aborts the entire run."""
+    'example.com', which pydantic's HttpUrl rejects. Add one where the rest
+    looks like a hostname, and otherwise give up and return None: prefixing
+    something like 'N/A' only moves the failure to the validator, which then
+    skips the whole repository."""
     if not value or not value.strip():
         return None
     value = value.strip()
-    if not value.startswith(("http://", "https://")):
-        return f"https://{value}"
-    return value
+
+    if value.startswith(("http://", "https://")):
+        return value
+
+    # A bare host needs a dot and no spaces before a scheme is worth adding.
+    host = value.split("/", 1)[0]
+    if " " in value or "." not in host or host.startswith(".") or host.endswith("."):
+        logger.debug(f"ignoring unusable homepage {value!r}")
+        return None
+
+    return f"https://{value}"
 
 def extract_url(text: str, matcher: t.Callable[[str], bool]) -> t.Optional[str]:
     """Extract first matching url."""
