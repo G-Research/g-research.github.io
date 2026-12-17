@@ -9,7 +9,7 @@
     "g-research",
     "oss"
   ],
-    "engines": {
+  "engines": {
     "node": ">=22"
   },
   "scripts": {
@@ -19,7 +19,7 @@
     "serve": "vite preview --port 9000",
     "clean": "rm -rf dist node_modules/.vite",
     "typecheck": "tsc --noEmit"
-},
+  },
   "dependencies": {
     "@mantine/core": "^9",
     "@mantine/hooks": "^9",
@@ -32,10 +32,10 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.1.0",
-    "typescript": "^7",
-    "vite": "^8.2.2",
     "postcss": "^8.5.26",
     "postcss-preset-mantine": "^1.18.0",
-    "postcss-simple-vars": "^7.0.1"
+    "postcss-simple-vars": "^7.0.1",
+    "typescript": "^7",
+    "vite": "^8.2.2"
   }
 }
